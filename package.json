@@ -1,0 +1,7 @@
+{
+  "name": "find-emails-from-websites-csv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Example GitHub workflow: find public contact emails, phones and social links for a CSV column of company websites via Apify.",
+  "license": "MIT"
+}

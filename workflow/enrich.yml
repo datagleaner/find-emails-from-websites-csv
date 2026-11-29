@@ -1,0 +1,35 @@
+name: Find emails from websites CSV
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch websites from a published Google Sheet (optional)
+        if: ${{ vars.SHEET_CSV_URL != '' }}
+        env:
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+        run: curl -fsSL "$SHEET_CSV_URL" -o websites.csv
+      - uses: datagleaner/company-enrichment-action@v1
+        with:
+          input-csv: websites.csv
+          column: website
+          mode: contacts
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          max-rows: 100
+          max-charge-usd: 1.00
+          output-csv: enriched.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enriched-csv
+          path: enriched.csv
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enriched.csv
+          git commit -m "Add contact details" || echo "nothing to commit"
+          git push
