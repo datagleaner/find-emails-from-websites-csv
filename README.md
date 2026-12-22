@@ -26,7 +26,7 @@ The workflow runs only when you start it, and is capped at 100 rows and US$1.00 
 
 The action is free and MIT licensed. Apify bills your own account per result, with each run capped by `max-charge-usd`:
 
-- Website Contact Details Scraper: US$0.005 per site where an email is found on Apify's Free plan (US$0.004 on Starter, US$0.0034 on Scale, US$0.0028 on Business). Sites with no email, blocked sites and sites with only a phone or a form are free.
+- Website Contact Details Scraper: US$0.005 per site where an email is found on Apify's Free plan; from 24 December 2026 the same on Starter, US$0.0045 on Scale and US$0.0035 on Business. Sites with no email, blocked sites and sites with only a phone or a form are free.
 
 Example: 100 websites, of which about 60 show an email, cost about US$0.30 on the Free plan. In the Actor's own test of 25 mixed sites, 64% returned an email, and a different list will give a different rate. Check the [Apify Store page](https://apify.com/datagleaner/website-contact-details-scraper) for current prices. Apify's free monthly credit covers small lists.
 
