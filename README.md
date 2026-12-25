@@ -8,17 +8,17 @@ Keywords: find emails from a list of websites, website email finder csv, extract
 
 Pick one:
 
-1. **Download and commit.** In Google Sheets choose File > Download > Comma Separated Values (.csv), rename the file `websites.csv`, and commit it to this repo.
+1. **Download and commit.** In Google Sheets choose File > Download > Comma Separated Values (.csv), rename the file `websites.csv`, and commit it to your private repo (see Setup).
 2. **Published-to-web URL.** In Sheets choose File > Share > Publish to web, pick the sheet tab and the CSV format, and copy the link. In your repo go to Settings > Secrets and variables > Actions > Variables and add a variable `SHEET_CSV_URL` with that link. The workflow fetches it into `websites.csv` before it runs. Only publish a sheet that holds public company websites, nothing private.
 
 The CSV needs a header row with a `website` column (see `websites.csv`). Full URLs and bare domains such as `stripe.com` both work. If your header is different, change `column:` in the workflow file.
 
 ## Setup
 
-1. Fork or copy this repo, then move `workflow/enrich.yml` to `.github/workflows/enrich.yml` (in the GitHub web editor: open the file, click the pencil, and change the path in the name box). It ships outside `.github/` so the workflow only runs once you choose to turn it on.
+1. Create a new **private** repo and copy these files into it. Do not fork: a fork of a public repo is public, and the workflow commits your list and the results. The workflow stops if the repo is not private. Then move `workflow/enrich.yml` to `.github/workflows/enrich.yml` (in the GitHub web editor: open the file, click the pencil, and change the path in the name box). It ships outside `.github/` so the workflow only runs once you choose to turn it on.
 2. Create a free account at [apify.com](https://apify.com), then copy your API token (Settings > API & Integrations).
 3. In your repo go to Settings > Secrets and variables > Actions and add a secret named `APIFY_TOKEN`.
-4. Open the Actions tab. In a fork, GitHub first asks you to enable workflows: press the green button. Then pick "Find emails from websites CSV" and press Run workflow. The result is committed as `enriched.csv` and attached to the run as an artifact.
+4. Open the Actions tab. Pick "Find emails from websites CSV" and press Run workflow. The result is committed as `enriched.csv` and attached to the run as an artifact.
 
 The workflow runs only when you start it, and is capped at 100 rows and US$1.00 per run (`max-rows`, `max-charge-usd`). Raise them only when you mean to.
 
